@@ -16,7 +16,11 @@ before you open a pull request.
 - Add docstrings after topic 08 (Functions) and type hints after topic 18
   (Type hints). Exercise stubs always have a docstring, because the
   docstring is the question.
-- Every example must run without errors.
+- Code from topic 18 onwards must pass mypy (`python tools/typecheck.py`).
+- Every example must run without errors, without input and without the
+  internet.
+- Tests must not call real web services. Use `tools.http_server.serve()` to
+  start a local fake server.
 - Never commit passwords, API keys or personal data.
 
 ## Topic layout
@@ -51,6 +55,7 @@ Test files must have unique names (for example `test_loops.py`) so that one
   ```bash
   ruff check .
   ruff format --check .
+  python tools/typecheck.py
   USE_SOLUTIONS=1 pytest
   ```
 

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asyncfetch"
+version = "0.1.0"
+description = "Fetch many JSON URLs concurrently from the command line."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+asyncfetch = "asyncfetch:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["asyncfetch"]

@@ -43,12 +43,16 @@ USE_SOLUTIONS=1 pytest 01_beginner/05_loops      # macOS and Linux
 $env:USE_SOLUTIONS=1; pytest 01_beginner/05_loops # Windows PowerShell
 ```
 
-Check style with [Ruff](https://docs.astral.sh/ruff/):
+Check style with [Ruff](https://docs.astral.sh/ruff/), and types (from
+topic 18 onwards) with [mypy](https://mypy-lang.org/):
 
 ```bash
 ruff check .
 ruff format .
+mypy 02_intermediate/18_type_hints/exercises.py
 ```
+
+No test needs the internet: the API tests start a small local web server.
 
 ## Curriculum
 
@@ -69,20 +73,37 @@ ruff format .
 
 **Project:** [command-line to-do app](projects/01_todo_app/README.md).
 
-### Level 2: Intermediate (coming soon)
+### Level 2: Intermediate
 
-Modules, environments, OOP, comprehensions, functional tools, iterators and
-generators, decorators and context managers, type hints, testing and logging,
-APIs. See [02_intermediate](02_intermediate/README.md).
+| No. | Topic | Covers |
+|---|---|---|
+| 11 | [Modules](02_intermediate/11_modules/README.md) | Imports, packages, standard library |
+| 12 | [Environments](02_intermediate/12_environments/README.md) | `venv`, `pip`, `pyproject.toml` |
+| 13 | [OOP](02_intermediate/13_oop/README.md) | Classes, inheritance, composition, dataclasses |
+| 14 | [Comprehensions](02_intermediate/14_comprehensions/README.md) | List, set, dictionary |
+| 15 | [Functional tools](02_intermediate/15_functional_tools/README.md) | `lambda`, `map`, `filter`, `sorted` |
+| 16 | [Iterators and generators](02_intermediate/16_iterators_generators/README.md) | `yield`, lazy evaluation |
+| 17 | [Decorators and context managers](02_intermediate/17_decorators_context_managers/README.md) | `@`, `with` |
+| 18 | [Type hints](02_intermediate/18_type_hints/README.md) | Annotations, static checking |
+| 19 | [Testing and logging](02_intermediate/19_testing_logging/README.md) | `pytest`, fixtures, `logging` |
+| 20 | [APIs](02_intermediate/20_apis/README.md) | HTTP requests, JSON responses |
 
-**Project:** expense tracker with tests.
+**Project:** [expense tracker with tests](projects/02_expense_tracker/README.md).
 
-### Level 3: Advanced (coming soon)
+### Level 3: Advanced
 
-Concurrency, async, internals, performance, metaprogramming, design patterns,
-databases, packaging and CI. See [03_advanced](03_advanced/README.md).
+| No. | Topic | Covers |
+|---|---|---|
+| 21 | [Concurrency](03_advanced/21_concurrency/README.md) | Threads, processes, the GIL |
+| 22 | [Async](03_advanced/22_async/README.md) | `async`, `await`, `asyncio` |
+| 23 | [Internals](03_advanced/23_internals/README.md) | Memory, references, data model |
+| 24 | [Performance](03_advanced/24_performance/README.md) | Profiling, `timeit`, caching |
+| 25 | [Metaprogramming](03_advanced/25_metaprogramming/README.md) | Descriptors, metaclasses |
+| 26 | [Design patterns](03_advanced/26_design_patterns/README.md) | Common patterns in a Python style |
+| 27 | [Databases](03_advanced/27_databases/README.md) | `sqlite3`, parameterised queries |
+| 28 | [Packaging and CI](03_advanced/28_packaging_ci/README.md) | Building a package, GitHub Actions |
 
-**Project:** async API client packaged as a tool.
+**Project:** [async API client packaged as a tool](projects/03_async_api_client/README.md).
 
 ## Repository structure
 
@@ -104,16 +125,19 @@ python-learning/
 ├── 02_intermediate/
 ├── 03_advanced/
 ├── projects/
-└── tools/                       # helper code for the tests
+│   ├── 01_todo_app/
+│   ├── 02_expense_tracker/
+│   └── 03_async_api_client/     # an installable package with its own pyproject.toml
+└── tools/                       # helper code for the tests and CI
 ```
 
 ## Progress
 
 - [x] Repository, licence and `.gitignore`
 - [x] Beginner topics and project
-- [ ] Intermediate topics and project
-- [ ] Advanced topics and project
-- [x] GitHub Actions for lint and tests
+- [x] Intermediate topics and project
+- [x] Advanced topics and project
+- [x] GitHub Actions for lint, type checks, tests and packaging
 
 ## Contributing
 

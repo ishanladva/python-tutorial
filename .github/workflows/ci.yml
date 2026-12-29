@@ -19,6 +19,8 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
+      # Type hints start at topic 18; this checks every typed solution.
+      - run: python tools/typecheck.py
 
   test:
     runs-on: ${{ matrix.os }}
@@ -37,3 +39,20 @@ jobs:
       - run: pytest
         env:
           USE_SOLUTIONS: "1"
+      - run: pytest 02_intermediate/19_testing_logging/example_tests.py
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Build the Project 3 package from the official solution, install the
+      # wheel in a clean environment and run the installed command.
+      - run: cp projects/03_async_api_client/solutions/asyncfetch.py projects/03_async_api_client/src/asyncfetch.py
+      - run: pip install build==1.6.1
+      - run: python -m build projects/03_async_api_client
+      - run: python -m venv /tmp/try
+      - run: /tmp/try/bin/pip install projects/03_async_api_client/dist/*.whl
+      - run: /tmp/try/bin/asyncfetch --version
