@@ -47,6 +47,26 @@ Test files must have unique names (for example `test_loops.py`) so that one
 - Keep solutions in the `solutions/` folder.
 - Provide `pytest` tests, including edge cases.
 
+## How to send a change
+
+New to pull requests? Read GitHub's guide
+[Contributing to a project](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project).
+
+1. For a new topic or a big change, open an issue first so we can agree on it.
+2. Fork this repository and clone your fork.
+3. Set up the project:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   pip install -r requirements-dev.txt
+   ```
+
+4. Create a branch, for example `git switch -c fix-loops-typo`.
+5. Make your change and run the checks below.
+6. Push the branch to your fork and open a pull request against `main`.
+   CI runs the same checks on Windows and Linux.
+
 ## Pull requests
 
 - One topic or fix per pull request.
@@ -82,7 +102,8 @@ Create these files:
 2. examples.py: runnable examples with helpful comments.
 3. exercises.py: 3 easy, 3 medium and 2 hard questions, written as
    function stubs with a docstring and a sample input and output.
-4. test_exercises.py: pytest tests, including edge cases.
+4. test_[topic].py: pytest tests, including edge cases. Use a file name
+   that no other topic uses, for example test_loops.py.
 5. solutions/solutions.py: clear solutions with short explanations.
 6. Five interview questions with answers, added to README.md.
 
